@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loja de Camisetas — Painéis Cliente & Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Loja de Camisetas</div>
+    <nav>
+      <button id="btnEntrar">Entrar / Registrar</button>
+      <button id="btnAdmin">Painel Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2>Produtos</h2>
+        <div style="display:flex;gap:8px">
+          <input id="busca" placeholder="Pesquisar" style="width:220px;padding:8px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--texto)">
+          <button class="btn" id="btnNovoProduto" style="display:none">Novo produto</button>
+        </div>
+      </div>
+
+      <div id="listaProdutos" class="grid prod-grid"></div>
+    </section>
+
+    <aside>
+      <div class="sideCard">
+        <h3>Carrinho</h3>
+        <div id="itensCarrinho"></div>
+        <p style="margin-top:10px"><strong>Total: R$ <span id="total">0</span></strong></p>
+
+        <a id="linkPagar" class="btn" href="#" target="_blank" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Pagar (InfinitePay)</a>
+
+        <a id="btnEnviarWhats" class="btn" href="#" target="_blank" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Enviar comprovante (WhatsApp)</a>
+
+        <div style="margin-top:12px">
+          <button class="btn" id="verPedidosCliente" style="display:none">Meus Pedidos</button>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="sideCard" id="statusInfo">
+        <h4>Status disponíveis</h4>
+        <ul>
+          <li>Aguardando pagamento</li>
+          <li>Pagamento recebido</li>
+          <li>Em separação</li>
+          <li>Enviado</li>
+          <li>Concluído</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Design minimal — apenas tons de roxo e azul. Contato via WhatsApp disponível após criar pedido.</footer>
+
+  <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(2,2,10,0.6);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px">
+    <div style="width:100%;max-width:760px;background:linear-gradient(180deg,var(--card),rgba(15,21,48,0.6));padding:20px;border-radius:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 id="modalTitle">Entrar</h3>
+        <button onclick="closeModal()" class="btn">Fechar</button>
+      </div>
+
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+<!-- Admin Config Panel -->
+<div id="adminConfig" style="padding:16px;background:#111;border-radius:12px;margin:20px">
+<h3 style="color:white">Configurações da Loja</h3>
+<label>Forma de pagamento padrão</label>
+<select id="cfgDefaultPayment">
+  <option value="infinitepay">InfinitePay</option>
+  <option value="pix">Pix</option>
+  <option value="mercadopago">Mercado Pago</option>
+  <option value="cartao">Cartão</option>
+  <option value="whatsapp">WhatsApp</option>
+</select>
+<button id="btnSaveConfig">Salvar</button>
+<button id="btnLoadConfig">Carregar</button>
+</div>
+
+</body>
+</html>

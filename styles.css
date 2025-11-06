@@ -1,0 +1,32 @@
+:root{
+  --bg:#0b0920;
+  --card:#0f1530;
+  --texto:#ffffff;
+  --accent1:#6a5acd;
+  --accent2:#3b82f6;
+  --glass: rgba(255,255,255,0.04);
+  --muted: rgba(255,255,255,0.7);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#050416);color:var(--texto);}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));backdrop-filter:blur(6px)}
+.brand{font-size:20px;font-weight:700;letter-spacing:0.4px}
+nav button{margin-left:10px;padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:600;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:var(--texto)}
+main{padding:36px;display:grid;grid-template-columns:1fr 360px;gap:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:linear-gradient(180deg,var(--card),rgba(15,21,48,0.6));padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,0.03)}
+img.prod{width:100%;height:280px;object-fit:cover;border-radius:12px;background:#070617}
+h3{margin:10px 0 6px}
+p.price{font-weight:700}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:10px 12px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:var(--texto);font-weight:700}
+aside{position:sticky;top:20px}
+.sideCard{padding:16px;border-radius:14px;background:linear-gradient(180deg,var(--card),rgba(15,21,48,0.6));border:1px solid rgba(255,255,255,0.03)}
+.listItem{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+footer{padding:20px;text-align:center;color:var(--muted)}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--texto)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{padding:8px 12px;border-radius:10px;cursor:pointer;background:linear-gradient(90deg,var(--accent1),var(--accent2));font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.smallImg{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#070617}
+@media(max-width:980px){main{grid-template-columns:1fr;}.prod-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));}aside{position:static}}
